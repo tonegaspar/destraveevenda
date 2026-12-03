@@ -7,7 +7,7 @@ body::before {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background: url("capa.jpg") center top / max(100vw, 144vh) auto no-repeat;
+  background: url("foto-circular.png") center top / max(100vw, 144vh) auto no-repeat;
   opacity: .13;
 }
 main { position: relative; }
@@ -23,15 +23,7 @@ main { position: relative; }
   background: #1b1510;
   box-shadow: 0 0 0 5px #d9a94d23, 0 12px 32px #0009;
 }
-.portrait img {
-  position: absolute;
-  width: 142%;
-  max-width: none;
-  height: auto;
-  top: -2%;
-  left: -21%;
-  display: block;
-}
+
 .intro h1 {
   font-size: clamp(21px, 4vw, 32px);
   margin: 20px auto 0;
@@ -40,14 +32,7 @@ main { position: relative; }
 .testimonials { margin-top: 22px; padding-top: 18px; }
 
       .portrait { width: clamp(130px, 23vw, 198px); }
-      .portrait img { width: 128%; left: -14%; top: -1%; }
-      .portrait-brands {
-        width: clamp(172px, 34vw, 235px);
-        aspect-ratio: 2.9;
-        margin: 9px auto 0;
-        background: url("capa.jpg") center 91% / 162% auto no-repeat;
-        mask-image: linear-gradient(transparent, #000 6%, #000 96%, transparent);
-      }
+      
       .intro h1 {
         max-width: 590px;
         margin: 16px auto 0;
@@ -108,8 +93,61 @@ main { position: relative; }
       .player-status strong, .player-status span { display: block; }
       .player-status strong { color: #f9dc9e; font-size: .94rem; }
       .player-status span { margin-top: 3px; color: #e0d7ca; font-size: .875rem; }
-    </style></head><body><main><header class="intro"><div class="portrait"><img src="capa.jpg" alt="Foto do mentor" width="1000" height="1000"></div><div class="portrait-brands" role="img" aria-label="Destrave e Venda e MSA Turbo"></div>
-      <h1>Eu vou te acompanhar com <strong>SUPORTE EXTREMAMENTE PR&Oacute;XIMO AT&Eacute; A SUA PRIMEIRA VENDA,</strong><span> fale comigo e comece com uma condi&ccedil;&atilde;o especial.</span></h1></header><section class="testimonials"><h2>Veja quem já começou</h2>
+    
+      body { background: #0d0b09; }
+      body::before { opacity: .06; }
+      .intro { padding-top: clamp(24px, 5vw, 55px); }
+      .portrait {
+        width: clamp(150px, 29vw, 218px);
+        border: 1px solid #cc9e55;
+        background: #100d0b;
+        box-shadow: 0 0 0 5px #d9a94d1a, 0 0 36px #dc9c4629, 0 12px 32px #0009;
+      }
+      
+      .intro h1 {
+        max-width: 590px;
+        margin: 24px auto 0;
+        color: #f4eee4;
+        font: 500 clamp(1rem, 2.8vw, 1.2rem)/1.45 system-ui, sans-serif;
+        text-wrap: balance;
+      }
+      .intro h1 strong {
+        display: block;
+        margin: 7px auto 11px;
+        color: #f2c67c;
+        font: italic 400 clamp(1.8rem, 5.8vw, 3.45rem)/1.06 Georgia, serif;
+        letter-spacing: -.035em;
+        text-shadow: 0 0 26px #e2a95436;
+      }
+      @supports (background-clip: text) {
+        .intro h1 strong {
+          background: linear-gradient(108deg, #e5ad5c, #fff0c9 52%, #e7b769 90%);
+          background-clip: text;
+          color: transparent;
+        }
+      }
+      .intro h1 span { display: block; color: #d7cbbc; font-size: .95em; }
+      .testimonials { margin-top: 26px; }
+      .testimonials h2 {
+        color: #f1dbc0;
+        font: 500 clamp(1.2rem, 3vw, 1.5rem)/1.2 Georgia, serif;
+      }
+      .player { width: min(100%, 320px); margin-bottom: 12px; }
+      .player-frame { width: 100%; aspect-ratio: 9 / 16; }
+      .player video { width: 100%; height: 100%; object-fit: contain; }
+      .group-cta { width: min(100%, 320px); margin: 0 auto 24px; }
+      @media (forced-colors: active) {
+        .intro h1 strong { color: CanvasText; background: none; }
+      }
+
+      .portrait img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+    </style></head><body><main><header class="intro"><div class="portrait"><img src="foto-circular.png" alt="Foto do mentor com as marcas Destrave e Venda e MSA Turbo" width="1254" height="1254"></div>
+      <h1>Eu vou te acompanhar com <strong>Suporte extremamente pr&oacute;ximo at&eacute; a sua primeira venda,</strong><span> fale comigo e comece com uma condi&ccedil;&atilde;o especial.</span></h1></header><section class="testimonials"><h2>Veja quem já começou</h2>
       <div class="player" aria-label="Depoimentos em v&iacute;deo">
         <div class="player-frame">
           <video id="testimonial-video" controls playsinline preload="none" poster="poster-1.jpg" src="video-1.mp4" aria-label="Depoimento 1"></video>
@@ -123,6 +161,7 @@ main { position: relative; }
           <button type="button" id="next-video" aria-label="Pr&oacute;ximo depoimento">&rarr;</button>
         </div>
       </div>
+    <a class="cta group-cta" href="https://wa.me/message/YZJGV7GRVTZJA1" target="_blank" rel="noopener">Pedir acesso ao grupo</a>
     <p>Confira também os relatos compartilhados na comunidade.</p><div class="rail" aria-label="Carrossel de resultados"><div class="track"><button class="shot" aria-label="Ampliar print 1"><img src="print-1.jpg" alt="Relato compartilhado na comunidade 1"></button><button class="shot" aria-label="Ampliar print 2"><img src="print-2.jpg" alt="Relato compartilhado na comunidade 2"></button><button class="shot" aria-label="Ampliar print 3"><img src="print-3.jpg" alt="Relato compartilhado na comunidade 3"></button><button class="shot" aria-label="Ampliar print 4"><img src="print-4.jpg" alt="Relato compartilhado na comunidade 4"></button><button class="shot" aria-label="Ampliar print 1"><img src="print-1.jpg" alt="Relato compartilhado na comunidade 1"></button><button class="shot" aria-label="Ampliar print 2"><img src="print-2.jpg" alt="Relato compartilhado na comunidade 2"></button><button class="shot" aria-label="Ampliar print 3"><img src="print-3.jpg" alt="Relato compartilhado na comunidade 3"></button><button class="shot" aria-label="Ampliar print 4"><img src="print-4.jpg" alt="Relato compartilhado na comunidade 4"></button></div></div><small>Arraste para navegar ou toque para ampliar. Resultados individuais variam e não representam garantia de ganhos.</small></section><a class="cta" href="https://wa.me/message/YZJGV7GRVTZJA1" target="_blank" rel="noopener">Quero garantir minha condição especial</a><small>Destrave e Venda | MSA Turbo</small></main><dialog><button>Fechar ×</button><img alt="Print ampliado"></dialog><script>
 const rail=document.querySelector('.rail'),track=document.querySelector('.track'),dialog=document.querySelector('dialog');let pos=0,paused=false,drag=false,start=0,base=0,moved=false,last=0,hold=0;function loop(t){let dt=Math.min(t-last,40);last=t;let half=track.scrollWidth/2;if(!paused&&!drag&&t>hold&&!matchMedia('(prefers-reduced-motion: reduce)').matches){pos=(pos+dt*.035)%half;rail.scrollLeft=pos;}requestAnimationFrame(loop)}requestAnimationFrame(loop);rail.addEventListener('pointerdown',e=>{drag=true;moved=false;start=e.clientX;base=rail.scrollLeft;});window.addEventListener('pointermove',e=>{if(!drag)return;let delta=e.clientX-start;if(Math.abs(delta)>5)moved=true;if(moved){let h=track.scrollWidth/2;pos=((base-delta)%h+h)%h;rail.scrollLeft=pos;}});window.addEventListener('pointerup',()=>{if(drag){drag=false;hold=performance.now()+1500;}});rail.addEventListener('pointercancel',()=>drag=false);rail.addEventListener('mouseenter',()=>paused=true);rail.addEventListener('mouseleave',()=>paused=false);document.querySelectorAll('.shot').forEach(b=>b.onclick=()=>{if(moved)return;dialog.querySelector('img').src=b.querySelector('img').src;dialog.showModal();});dialog.querySelector('button').onclick=()=>dialog.close();document.querySelectorAll('.cta').forEach(a=>a.addEventListener('click',()=>{if(typeof fbq==='function')fbq('trackCustom','ClicouWhatsAppPessoal')}));
 
