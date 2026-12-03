@@ -108,14 +108,14 @@ main { position: relative; }
         max-width: 590px;
         margin: 24px auto 0;
         color: #f4eee4;
-        font: 500 clamp(1rem, 2.8vw, 1.2rem)/1.45 system-ui, sans-serif;
+        font: 400 clamp(1rem, 2.8vw, 1.2rem)/1.45 Arial, sans-serif;
         text-wrap: balance;
       }
       .intro h1 strong {
         display: block;
         margin: 7px auto 11px;
         color: #f2c67c;
-        font: italic 400 clamp(1.8rem, 5.8vw, 3.45rem)/1.06 Georgia, serif;
+        font: 700 clamp(1.6rem, 5.2vw, 2.85rem)/1.12 Arial, sans-serif;
         letter-spacing: -.035em;
         text-shadow: 0 0 26px #e2a95436;
       }
@@ -130,12 +130,13 @@ main { position: relative; }
       .testimonials { margin-top: 26px; }
       .testimonials h2 {
         color: #f1dbc0;
-        font: 500 clamp(1.2rem, 3vw, 1.5rem)/1.2 Georgia, serif;
+        font: 600 clamp(1.2rem, 3vw, 1.5rem)/1.2 Arial, sans-serif;
       }
       .player { width: min(100%, 320px); margin-bottom: 12px; }
       .player-frame { width: 100%; aspect-ratio: 9 / 16; }
       .player video { width: 100%; height: 100%; object-fit: contain; }
-      .group-cta { width: min(100%, 320px); margin: 0 auto 24px; }
+      .whatsapp-cta { width: min(100%, 320px); margin: 24px auto; }
+      .player + .whatsapp-cta { margin-top: 0; }
       @media (forced-colors: active) {
         .intro h1 strong { color: CanvasText; background: none; }
       }
@@ -161,8 +162,8 @@ main { position: relative; }
           <button type="button" id="next-video" aria-label="Pr&oacute;ximo depoimento">&rarr;</button>
         </div>
       </div>
-    <a class="cta group-cta" href="https://wa.me/message/YZJGV7GRVTZJA1" target="_blank" rel="noopener">Pedir acesso ao grupo</a>
-    <p>Confira também os relatos compartilhados na comunidade.</p><div class="rail" aria-label="Carrossel de resultados"><div class="track"><button class="shot" aria-label="Ampliar print 1"><img src="print-1.jpg" alt="Relato compartilhado na comunidade 1"></button><button class="shot" aria-label="Ampliar print 2"><img src="print-2.jpg" alt="Relato compartilhado na comunidade 2"></button><button class="shot" aria-label="Ampliar print 3"><img src="print-3.jpg" alt="Relato compartilhado na comunidade 3"></button><button class="shot" aria-label="Ampliar print 4"><img src="print-4.jpg" alt="Relato compartilhado na comunidade 4"></button><button class="shot" aria-label="Ampliar print 1"><img src="print-1.jpg" alt="Relato compartilhado na comunidade 1"></button><button class="shot" aria-label="Ampliar print 2"><img src="print-2.jpg" alt="Relato compartilhado na comunidade 2"></button><button class="shot" aria-label="Ampliar print 3"><img src="print-3.jpg" alt="Relato compartilhado na comunidade 3"></button><button class="shot" aria-label="Ampliar print 4"><img src="print-4.jpg" alt="Relato compartilhado na comunidade 4"></button></div></div><small>Arraste para navegar ou toque para ampliar. Resultados individuais variam e não representam garantia de ganhos.</small></section><a class="cta" href="https://wa.me/message/YZJGV7GRVTZJA1" target="_blank" rel="noopener">Quero garantir minha condição especial</a><small>Destrave e Venda | MSA Turbo</small></main><dialog><button>Fechar ×</button><img alt="Print ampliado"></dialog><script>
+    <a class="cta whatsapp-cta" href="https://wa.me/message/YZJGV7GRVTZJA1" target="_blank" rel="noopener">Quero garantir minha condi&ccedil;&atilde;o especial</a>
+    <p>Confira também os relatos compartilhados na comunidade.</p><div class="rail" aria-label="Carrossel de resultados"><div class="track"><button class="shot" aria-label="Ampliar print 1"><img src="print-1.jpg" alt="Relato compartilhado na comunidade 1"></button><button class="shot" aria-label="Ampliar print 2"><img src="print-2.jpg" alt="Relato compartilhado na comunidade 2"></button><button class="shot" aria-label="Ampliar print 3"><img src="print-3.jpg" alt="Relato compartilhado na comunidade 3"></button><button class="shot" aria-label="Ampliar print 4"><img src="print-4.jpg" alt="Relato compartilhado na comunidade 4"></button><button class="shot" aria-label="Ampliar print 1"><img src="print-1.jpg" alt="Relato compartilhado na comunidade 1"></button><button class="shot" aria-label="Ampliar print 2"><img src="print-2.jpg" alt="Relato compartilhado na comunidade 2"></button><button class="shot" aria-label="Ampliar print 3"><img src="print-3.jpg" alt="Relato compartilhado na comunidade 3"></button><button class="shot" aria-label="Ampliar print 4"><img src="print-4.jpg" alt="Relato compartilhado na comunidade 4"></button></div></div><small>Arraste para navegar ou toque para ampliar. Resultados individuais variam e não representam garantia de ganhos.</small></section><a class="cta whatsapp-cta" href="https://wa.me/message/YZJGV7GRVTZJA1" target="_blank" rel="noopener">Quero garantir minha condi&ccedil;&atilde;o especial</a><small>Destrave e Venda | MSA Turbo</small></main><dialog><button>Fechar ×</button><img alt="Print ampliado"></dialog><script>
 const rail=document.querySelector('.rail'),track=document.querySelector('.track'),dialog=document.querySelector('dialog');let pos=0,paused=false,drag=false,start=0,base=0,moved=false,last=0,hold=0;function loop(t){let dt=Math.min(t-last,40);last=t;let half=track.scrollWidth/2;if(!paused&&!drag&&t>hold&&!matchMedia('(prefers-reduced-motion: reduce)').matches){pos=(pos+dt*.035)%half;rail.scrollLeft=pos;}requestAnimationFrame(loop)}requestAnimationFrame(loop);rail.addEventListener('pointerdown',e=>{drag=true;moved=false;start=e.clientX;base=rail.scrollLeft;});window.addEventListener('pointermove',e=>{if(!drag)return;let delta=e.clientX-start;if(Math.abs(delta)>5)moved=true;if(moved){let h=track.scrollWidth/2;pos=((base-delta)%h+h)%h;rail.scrollLeft=pos;}});window.addEventListener('pointerup',()=>{if(drag){drag=false;hold=performance.now()+1500;}});rail.addEventListener('pointercancel',()=>drag=false);rail.addEventListener('mouseenter',()=>paused=true);rail.addEventListener('mouseleave',()=>paused=false);document.querySelectorAll('.shot').forEach(b=>b.onclick=()=>{if(moved)return;dialog.querySelector('img').src=b.querySelector('img').src;dialog.showModal();});dialog.querySelector('button').onclick=()=>dialog.close();document.querySelectorAll('.cta').forEach(a=>a.addEventListener('click',()=>{if(typeof fbq==='function')fbq('trackCustom','ClicouWhatsAppPessoal')}));
 
 
