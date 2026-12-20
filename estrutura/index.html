@@ -205,5 +205,21 @@ h1 .gold{background:linear-gradient(180deg,#f3d98b,#c9971f);-webkit-background-c
   }
 })();
 </script>
+<script>
+(function(){
+  var marks=[25,50,75,100], fired={};
+  function check(){
+    var doc=document.documentElement;
+    var max=(doc.scrollHeight-window.innerHeight);
+    var pct=max>0?((window.scrollY||doc.scrollTop)/max)*100:100;
+    marks.forEach(function(m){
+      if(!fired[m]&&pct>=m-1){fired[m]=true;if(window.fbq)fbq('trackCustom','Scroll'+m);}
+    });
+  }
+  window.addEventListener('scroll',check,{passive:true});
+  window.addEventListener('resize',check);
+  check();
+})();
+</script>
 </body>
 </html>
