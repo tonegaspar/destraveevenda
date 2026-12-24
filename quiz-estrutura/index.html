@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sua Estrutura Pronta — Quiz | Tone Gaspar</title>
+<meta name="description" content="Responda 4 perguntas rápidas e descubra se a Sua Estrutura Pronta é pra você.">
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1455099743203745');
+fbq('track','PageView');
+</script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:#070605;color:#f5efe0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;min-height:100vh;background-image:radial-gradient(ellipse 90% 55% at 50% -5%,rgba(212,175,55,.20),transparent 65%)}
+.wrap{max-width:560px;margin:0 auto;padding:26px 20px 44px;text-align:center}
+.badge{display:inline-block;border:1.5px solid #d4af37;color:#e8c766;border-radius:999px;padding:7px 20px;font-weight:800;letter-spacing:2px;font-size:12px;text-transform:uppercase}
+h1{font-size:clamp(30px,8.5vw,44px);line-height:1.05;font-weight:900;text-transform:uppercase;margin:16px 0 6px}
+h1 .gold{color:#e8c766}
+.ribbon{display:inline-block;background:linear-gradient(180deg,#d81f2a,#a30f18);color:#fff;font-weight:900;letter-spacing:1.5px;padding:7px 22px;border-radius:6px;font-size:14px;text-transform:uppercase;box-shadow:0 6px 22px rgba(216,31,42,.45);transform:rotate(-1.2deg)}
+.sub{color:#cfc6ad;font-size:16px;margin:16px auto 4px;max-width:440px}
+.progress{height:10px;background:#241d10;border:1px solid #4a3a14;border-radius:999px;overflow:hidden;margin:24px 0 8px}
+.bar{height:100%;width:0;background:linear-gradient(90deg,#b8912a,#f0d47a);border-radius:999px;transition:width .45s ease}
+.step{color:#a99c78;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.q{font-size:clamp(21px,5.6vw,27px);font-weight:800;line-height:1.25;margin:18px 0 20px;text-align:left}
+.opts{display:flex;flex-direction:column;gap:12px}
+.opt{width:100%;text-align:left;background:#14100a;border:1.5px solid #4a3a14;color:#f5efe0;border-radius:16px;padding:17px 18px;font-size:17px;font-weight:650;line-height:1.35;cursor:pointer;transition:border-color .15s,background .15s,transform .1s;font-family:inherit}
+.opt:active{transform:scale(.985)}
+.opt:hover,.opt:focus-visible{border-color:#e8c766;background:#1d170c;outline:none}
+.opt small{display:block;color:#b8ab86;font-size:14px;font-weight:500;margin-top:5px;line-height:1.4}
+.back{background:none;border:none;color:#a99c78;font-size:15px;font-weight:700;margin-top:20px;cursor:pointer;padding:8px;font-family:inherit}
+.fade{animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.spinner{width:74px;height:74px;margin:34px auto 22px;border-radius:50%;border:7px solid #2a2110;border-top-color:#e8c766;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loadmsg{font-size:20px;font-weight:800;line-height:1.35}
+.loadsub{color:#b8ab86;margin-top:10px;font-size:15px}
+.result-icon{font-size:58px;margin:22px 0 4px}
+.result-title{font-size:clamp(26px,7vw,36px);font-weight:900;line-height:1.12;text-transform:uppercase}
+.result-title .gold{color:#e8c766}
+.result-text{color:#ddd3b8;font-size:17px;line-height:1.55;margin:16px auto 24px;max-width:460px}
+.wa{display:block;background:linear-gradient(180deg,#2ee06f,#14a34a);color:#04150a;font-size:clamp(19px,5.4vw,23px);font-weight:900;text-decoration:none;border-radius:18px;padding:21px 16px;line-height:1.2;animation:pulse 1.15s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(46,224,111,.55)}50%{transform:scale(1.035);box-shadow:0 0 0 16px rgba(46,224,111,0)}}
+.wa-sub{color:#a99c78;font-size:14px;margin-top:14px}
+.foot{color:#6f6449;font-size:13px;margin-top:34px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <span class="badge">Primeira Turma</span>
+  <h1>Sua <span class="gold">Estrutura</span> Pronta</h1>
+  <span class="ribbon">Quiz rápido · 4 perguntas</span>
+  <p class="sub">Responde com sinceridade. No final eu te digo se esse é o seu momento.</p>
+
+  <section id="quiz">
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <div class="step" id="step"></div>
+    <div id="card"></div>
+    <button class="back" id="back" hidden>← Voltar</button>
+  </section>
+
+  <section id="loading" hidden>
+    <div class="spinner"></div>
+    <p class="loadmsg">Analisando suas respostas…</p>
+    <p class="loadsub">Só um instante.</p>
+  </section>
+
+  <section id="result" hidden></section>
+
+  <p class="foot">Tone Gaspar · IA, Marketing e Vendas</p>
+</main>
+<script>
+const QUESTIONS=[
+ {q:"Você já comprou curso ou mentoria pra vender online e depois ficou sozinho, sem suporte, sem saber o que fazer?",
+  opts:[
+   "Já, comprei e fiquei abandonado",
+   "Já comprei mais de um e continuo travado",
+   "Nunca comprei, mas tenho medo de investir e ficar sozinho"]},
+ {q:"O que mais tá te travando hoje?",
+  opts:[
+   "Não sei montar a estrutura",
+   "Não sei o que vender",
+   "Não tenho tempo de postar todo dia",
+   "Tenho vergonha de aparecer"]},
+ {q:"Qual dessas frases é você hoje?",
+  opts:[
+   {t:"Eu decidi que vou fazer acontecer, só preciso da estrutura pronta e de suporte do meu lado"},
+   {t:"Eu quero muito, mas sozinho eu travo e deixo pra depois"},
+   {t:"Vou tentar pra ver se dá, mas se não vender rápido eu desisto",s:"Ninguém pode te prometer resultado rápido — se alguém fizer isso, fuja, porque pode estar querendo te enganar.",out:"pressa"},
+   {t:"Só começo se eu tiver certeza que vai dar certo",s:"Eu vou estar do seu lado pra você vender, mas não consigo te garantir que vai ser na hora que você quiser — cada pessoa tem o seu tempo.",out:"certeza"}]},
+ {q:"Pra começar do jeito certo, você precisa considerar um investimento acima de R$300 no total — estrutura, robô funcionário e um pouco de tráfego pra atrair o público comprador. Você consegue se organizar pra esse investimento agora?",
+  opts:[
+   {t:"Sim, consigo me organizar"},
+   {t:"Consigo, parcelando"},
+   {t:"Preciso me organizar primeiro",out:"organizar"},
+   {t:"Agora não consigo",out:"semdinheiro"}]}
+];
+let i=0;const answers=[];
+const card=document.getElementById('card'),bar=document.getElementById('bar'),
+step=document.getElementById('step'),back=document.getElementById('back');
+function optObj(o){return typeof o==='string'?{t:o}:o}
+function render(){
+ const Q=QUESTIONS[i];
+ bar.style.width=((i)/QUESTIONS.length*100)+'%';
+ step.textContent='Pergunta '+(i+1)+' de '+QUESTIONS.length;
+ back.hidden=i===0;
+ card.innerHTML='<div class="fade"><p class="q">'+Q.q+'</p><div class="opts">'+
+  Q.opts.map((o,idx)=>{const x=optObj(o);
+   return '<button class="opt" data-idx="'+idx+'">'+x.t+(x.s?'<small>('+x.s+')</small>':'')+'</button>'}).join('')+
+  '</div></div>';
+ card.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{
+  answers[i]=optObj(Q.opts[+b.dataset.idx]);
+  i++;
+  if(i<QUESTIONS.length)render();else finish();
+ }));
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+back.addEventListener('click',()=>{if(i>0){i--;render()}});
+function finish(){
+ bar.style.width='100%';
+ document.getElementById('quiz').hidden=true;
+ document.getElementById('loading').hidden=false;
+ window.scrollTo({top:0});
+ setTimeout(showResult,2300);
+}
+function showResult(){
+ document.getElementById('loading').hidden=true;
+ const r=document.getElementById('result');r.hidden=false;
+ const out=(answers[2]&&answers[2].out)||(answers[3]&&answers[3].out);
+ if(!out){
+  const msg="Oi, Tone! Fiz o quiz da Sua Estrutura Pronta e meu perfil foi aprovado. Minhas respostas: 1) "+answers[0].t+" 2) "+answers[1].t+" 3) "+answers[2].t+" 4) "+answers[3].t+". Quero saber como começo.";
+  const link="https://wa.me/5547989193975?text="+encodeURIComponent(msg);
+  r.innerHTML='<div class="fade"><div class="result-icon">🎉</div>'+
+   '<p class="result-title">Você tem o perfil <span class="gold">certo</span> pra isso</p>'+
+   '<p class="result-text">Pelas suas respostas, você não precisa de mais um curso pra assistir sozinho. Você precisa da estrutura pronta, rodando, e de suporte do seu lado. Clica no botão e fala comigo agora no WhatsApp que eu te explico como começar.</p>'+
+   '<a class="wa" id="waBtn" href="'+link+'" target="_blank" rel="noopener">👉 FALAR COM O TONE NO WHATSAPP</a>'+
+   '<p class="wa-sub">Suas respostas já vão junto na mensagem.</p></div>';
+  document.getElementById('waBtn').addEventListener('click',()=>{if(window.fbq)fbq('track','Lead')});
+ }else{
+  const texts={
+   pressa:"Obrigado por responder com sinceridade. 🙏 Pelas suas respostas, esse produto não é pra você nesse momento: aqui ninguém promete resultado rápido, e entrar esperando isso só ia te frustrar de novo. Quando você estiver pronto pra construir com calma e constância, vai ser muito bem-vindo.",
+   certeza:"Obrigado por responder com sinceridade. 🙏 Pelas suas respostas, esse produto não é pra você nesse momento: eu vou estar do seu lado, mas ninguém consegue garantir que a venda vem na hora que a gente quer — cada pessoa tem o seu tempo. Quando você estiver pronto pra começar mesmo sem certeza de tudo, vai ser muito bem-vindo.",
+   organizar:"Obrigado por responder com sinceridade. 🙏 Pelas suas respostas, esse produto não é pra você nesse momento — e tá tudo bem. Se organiza primeiro, sem pressa e sem se endividar. Quando o investimento couber na sua realidade, vai ser muito bem-vindo.",
+   semdinheiro:"Obrigado por responder com sinceridade. 🙏 Pelas suas respostas, esse produto não é pra você nesse momento — e tá tudo bem. Não faz sentido começar apertado. Se organiza primeiro e, quando couber na sua realidade, vai ser muito bem-vindo."
+  };
+  r.innerHTML='<div class="fade"><div class="result-icon">🙏</div>'+
+   '<p class="result-title">Obrigado pela <span class="gold">sinceridade</span></p>'+
+   '<p class="result-text">'+texts[out]+'</p></div>';
+ }
+ window.scrollTo({top:0});
+}
+render();
+</script>
+</body>
+</html>
